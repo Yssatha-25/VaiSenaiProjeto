@@ -1,28 +1,29 @@
 import Clima from "@/components/clima";
-import EventoItem from "../../components/evento-item";
+import EventoLista from "@/components/evento-lista";
 import { useRouter } from "expo-router";
 import { Plus } from "lucide-react-native";
-import { View, StyleSheet, Text, TouchableOpacity } from "react-native";
+import { Button, StyleSheet, Text, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { fileURLToPathBuffer } from "url";
 
 export default function HomeScreen() {
-  return (
+  const router = useRouter();
 
-    <SafeAreaView> style={styles.container}>
-        <TouchableOpacity
+  const onPress = () => {
+    router.navigate("/modal");
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <TouchableOpacity
         style={styles.fab}
         activeOpacity={0.7}
         onPress={onPress}
       >
-        <Plus size={24} color='white' />
+        <Plus size={24} color="white" />
       </TouchableOpacity>
       <Clima />
       <Text style={styles.titulo}>Próximos eventos</Text>
-
-      <View style={styles.container}>
-        <EventoItem />
-      </View>
+      <EventoLista />
     </SafeAreaView>
   );
 }
@@ -32,27 +33,26 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     marginRight: 8,
     flex: 1,
-    backgroundColor: #fff;
-
+    backgroundColor: "#fff",
   },
-  titulo{
+  titulo: {
     marginTop: 40,
     fontSize: 32,
     fontWeight: 700,
   },
   fab: {
     position: "absolute",
-    widht: 56,
+    width: 56,
     height: 56,
-    alingItems: "center",
+    alignItems: "center",
     justifyContent: "center",
     right: 20,
     bottom: 20,
-    backgroundColor: #007AFF,
+    backgroundColor: "#007AFF",
     borderRadius: 28,
     elevation: 8,
-    shadowColor: #000,
-    shadowOffset: { width 0, height: 4 },
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 4,
   },
