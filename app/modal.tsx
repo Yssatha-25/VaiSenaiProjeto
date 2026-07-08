@@ -1,31 +1,37 @@
+import dayjs from 'dayjs';
+import customParseFormat from 'dayjs/plugin/customParseFormat';
+import { useRouter } from "expo-router";
 import { useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Button, StyleSheet, Text, TextInput, View } from "react-native";
+import { criarEvento } from '../services/api-service';
 
+dayjs.extend(customParseFormat);
 
 export default function ModalScreen() {
-  const [titulo, setTitulo] = useState('');
-  const [descricao, setDescricao] = useState('');
-  
-  return (
-    <View style={styles.container}>
-      <Text>Cadastrar novo evento</Text>
-      <Text>Titulo</Text>
-      <TextInput value={titulo} onChangeText={(e) => setTitulo(e)}></TextInput>
-      <Text>Descrição</Text>
-      <TextInput value={descricao} onChangeText={(e) => setDescricao(e)></TextInput>
-    </View>
-  );
+  const router = useRouter();
+  const [titulo, setTitulo] = useState('')
+  const [tituloErro, setTituloErro] = useState('')
+  const [descricao, setDescricao] = useState('')
+  const [descricaoErro, setDescricaoErro] = useState('')
+  const [local, setLocal] = useState('')
+  const [localErro, setLocalErro] = useState('')
+  const [data, setData] = useState('')
+  const [dataErro, setDataErro] = useState('')
+  const [valor, setValor] = useState('')
+  const [valorErro, setValorErro] = useState('')
+  const [imagem, setImagem] = useState('')
+  const [imagemErro, setImagemErro] = useState('')
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-});
+function validarFormulario(){
+  var isCampoInvalido = false;
+
+  if(titulo.length<3 || titulo.length>64){
+    setTituloErro('Titulo deve ter entre 3 e 64 caracteres');
+    isCampoInvalido = true;
+  }
+
+  if(descricao.length<3 || descricao>64){
+    setDescricaoErro('Descriçao deve ter entre 3 e 64 caracteres')
+  }
+}
